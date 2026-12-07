@@ -1,11 +1,12 @@
 import { useState, useEffect } from "react";
+import { Analytics } from "@vercel/analytics/next";
 import {
   FavoritesList,
   Header,
   MealSearch,
   MealCard,
   MealList,
-  MealPopup
+  MealPopup,
 } from "./Components";
 import { useMeals } from "./Components/useMeals";
 
@@ -20,7 +21,7 @@ const App = () => {
     mealsToShow,
     searched,
     runSearch,
-    closeMeal
+    closeMeal,
   } = useMeals();
   // console.log("in App, runSearch is", runSearch);
   useEffect(() => {
@@ -45,9 +46,8 @@ const App = () => {
           onToggleFav={toggleFav}
           onOpen={openMeal}
         />
-         {selected && (
-                <MealPopup meal={selected} onClose={closeMeal} />
-              )}
+        {selected && <MealPopup meal={selected} onClose={closeMeal} />}
+        <Analytics />
       </div>
     </div>
   );
