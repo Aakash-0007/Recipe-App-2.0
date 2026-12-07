@@ -1,0 +1,105 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+}
+
+@layer base {
+  h1 { @apply text-3xl font-bold; }
+  h2 { @apply text-2xl font-semibold; }
+}
+.fav-scroll::-webkit-scrollbar {
+  height: 8px;
+}
+.fav-scroll::-webkit-scrollbar-button {
+  display: none; /* removes the arrows */
+}
+.fav-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.fav-scroll::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 9999px;
+}
+
+.fav-scroll-h::-webkit-scrollbar {
+  width: 8px
+}
+/* @media (max-width: 600px) {
+  .fav-scroll-h::-webkit-scrollbar {
+    width: 12px;
+  }
+} */
+.fav-scroll-h::-webkit-scrollbar-button {
+  display: none; /* removes the arrows */
+}
+.fav-scroll-h::-webkit-scrollbar-track {
+  background: transparent;
+}
+.fav-scroll-h::-webkit-scrollbar-thumb {
+  background: #888888;
+  border-radius: 99px;
+}
+/* Firefox ignores the rules above, so it gets the standard properties */
+@supports not selector(::-webkit-scrollbar) {
+  .fav-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: #888 transparent;
+  }
+}
+
+:root {
+  --background: white;
+  --foreground: black;
+  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --mono: ui-monospace, Consolas, monospace;
+
+  font: 18px/145% var(--sans);
+  letter-spacing: 0.18px;
+  color-scheme: light;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+:root.dark {
+  --background: #111;
+  --foreground: white;
+  color-scheme: dark;
+   
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+}
+
+#root {
+  max-width: 1126px;
+  margin: 0 auto;
+  text-align: center;
+  min-height: 100svh;
+}
+
+p {
+  margin: 0;
+}
+
+code,
+.counter {
+  font-family: var(--mono);
+  display: inline-flex;
+  border-radius: 4px;
+  color: var(--text-h);
+}
+
+code {
+  font-size: 15px;
+  line-height: 135%;
+  padding: 4px 8px;
+  background: var(--code-bg);
+}
