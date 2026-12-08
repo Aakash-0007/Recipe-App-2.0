@@ -21,9 +21,11 @@
 }
 .fav-scroll::-webkit-scrollbar-thumb {
   background: #888;
-  border-radius: 9999px;
+  border-radius: 9999px;  
 }
-
+.fav-scroll::-webkit-scrollbar-thumb:hover {
+  background: #aaa
+}
 .fav-scroll-h::-webkit-scrollbar {
   width: 8px
 }
@@ -41,6 +43,9 @@
 .fav-scroll-h::-webkit-scrollbar-thumb {
   background: #888888;
   border-radius: 99px;
+}
+.fav-scroll-h::-webkit-scrollbar-thumb:hover {
+  background: #aaa;
 }
 /* Firefox ignores the rules above, so it gets the standard properties */
 @supports not selector(::-webkit-scrollbar) {
