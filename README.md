@@ -4,8 +4,8 @@ A responsive recipe finder built with **React, Vite, and Tailwind CSS**. Search 
 
 This is a rewrite of an earlier vanilla JavaScript and CSS version, moving from manual DOM updates to state-driven React components.
 
-**Live demo:** YOUR-LIVE-URL
-**Source:** YOUR-REPO-URL
+
+**Source:** (https://recipe-app-2-0-kappa.vercel.app/)
 
 Screenshot of Recipe App: <img width="575" height="892" alt="image" src="https://github.com/user-attachments/assets/ba6fffe5-be51-42cf-88ab-81152c809ed1" />
 
