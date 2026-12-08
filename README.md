@@ -7,7 +7,8 @@ This is a rewrite of an earlier vanilla JavaScript and CSS version, moving from 
 **Live demo:** YOUR-LIVE-URL
 **Source:** YOUR-REPO-URL
 
-![Screenshot of the recipe app](./screenshot.png)
+Screenshot of Recipe App: <img width="575" height="892" alt="image" src="https://github.com/user-attachments/assets/ba6fffe5-be51-42cf-88ab-81152c809ed1" />
+
 
 ## Features
 
@@ -63,10 +64,11 @@ src/
   Components/
     Header.jsx
     MealSearch.jsx    owns shared state: search text, mode, favorites, selected meal
+    FavoritesList.jsx
     MealList.jsx      results list
     MealCard.jsx      one meal
-    FavoritesList.jsx
     MealPopup.jsx     full recipe view
+    useMeals.js       picks the right search for the current mode
   App.jsx
   main.jsx
   index.css           Tailwind import and theme variables
