@@ -6,7 +6,7 @@ export default function MealCard({ meal, isRandom, isFav, onToggleFav, onOpen })
       <h4>{meal.strMeal}</h4>
       <button
         onClick={(e) => {
-          e.stopPropagation() // don't also open the popup
+          e.stopPropagation() 
           onToggleFav(meal)
         }}
       >
