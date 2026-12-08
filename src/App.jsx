@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Analytics } from "@vercel/analytics/react";
 import {
   FavoritesList,
@@ -23,11 +23,23 @@ const App = () => {
     runSearch,
     closeMeal,
   } = useMeals();
-  // console.log("in App, runSearch is", runSearch);
+
   useEffect(() => {
     document.documentElement.classList.toggle("dark", isDark);
   }, [isDark]);
 
+  useEffect(()=>{
+    if (selected){
+      popupRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    } 
+  })
+
+  const popupRef = useRef(null);
+
+  function scrollToMealPopup() {
+    popupRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  
   return (
     <div className="mx-5 my-5  border-3 sm:mx-9 sm:my-9 sm:border-4">
       {" "}
@@ -45,8 +57,14 @@ const App = () => {
           isFav={isFav}
           onToggleFav={toggleFav}
           onOpen={openMeal}
+          onScrollToMealPopup={scrollToMealPopup}
+          popupOpen={selected !== null}
         />
-        {selected && <MealPopup meal={selected} onClose={closeMeal} />}
+        {selected && (
+          <div ref={popupRef}>
+            <MealPopup meal={selected} onClose={closeMeal} />{" "}
+          </div>
+        )}
         <Analytics />
       </div>
     </div>

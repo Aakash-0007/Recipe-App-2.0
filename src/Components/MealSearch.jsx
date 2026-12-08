@@ -37,11 +37,10 @@ export default function MealSearch({ onSearch }) {
     // console.log("1. submit ran", search, mode);
     const term = search.trim();
     if (!term) return;
-    console.log("A: calling onSearch", String(onSearch).slice(0, 120));
+    // console.log("A: calling onSearch", String(onSearch).slice(0, 120));
     await onSearch(term, mode);
     // console.log("B: onSearch finished");
     setSearch("");
-    console.log("currentxx")
   }
 
   return (

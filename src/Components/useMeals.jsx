@@ -8,10 +8,10 @@ export function useMeals() {
   const [randomMeal, setRandomMeal] = useState(null);
 
   const [results, setResults] = useState([]);
-  const [search, setSearch] = useState("");
+
   const [searched, setSearched] = useState(false);
 
-  const [selected, setSelected] = useState(null); // meal shown in popup
+  const [selected, setSelected] = useState(null);
 
   const [favorites, setFavorites] = useState(() => {
     try {
@@ -26,7 +26,6 @@ export function useMeals() {
     fetchRandomMeal().then(setRandomMeal).catch(console.error);
   }, []);
 
-  // replaces the manual localStorage calls
   useEffect(() => {
     localStorage.setItem("favMeals", JSON.stringify(favorites));
   }, [favorites]);
@@ -38,7 +37,7 @@ export function useMeals() {
       let meals;
       if (mode === "name") {
         meals = await searchMeals(term);
-         console.log("Z: fetched", meals);
+        //  console.log("Z: fetched", meals);
       } else {
         const ingredient = term.toLowerCase().replace(/\s+/g, "_");
         meals = await filterByIngredients(ingredient);
@@ -46,6 +45,7 @@ export function useMeals() {
       }
       setResults(meals);
       setSearched(true);
+      setSelected(false)
     //   console.log(meals.map((m) => m.strMeal));
     } catch (err) {
       console.error(err);
@@ -63,6 +63,7 @@ export function useMeals() {
   }
 
   const mealsToShow = searched ? results : randomMeal ? [randomMeal] : [];
+  const showScrollButton = mealsToShow.length > 3 && selected !== null
 
   async function openMeal(meal) {
     const matches = await searchMeals(meal.strMeal);
@@ -71,6 +72,9 @@ export function useMeals() {
     // console.log(fullMeal);
   }
     const closeMeal = () => setSelected(null);
+
+  
+
   return {
     mealsToShow,
     favorites,
@@ -80,6 +84,7 @@ export function useMeals() {
     openMeal,
     runSearch: handleSearch,
     closeMeal,
-    searched
+    searched,
+    showScrollButton
   };
 }

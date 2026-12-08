@@ -12,7 +12,7 @@ export default function MealPopup({ meal, onClose }) {
     <div className="Selected Meal">
       <div className="flex flex-col sm:flex-row sm:justify-around mt-3 sm:mt-6 items-center">
       <h2 className="text-center">{meal.strMeal}</h2>
-      <button className=" cursor-pointer border-2 sm:w-8 sm:h-8 w-6 h-6 shrink-0" onClick={onClose}>✕</button>
+      <button className=" cursor-pointer border-2 sm:w-8 sm:h-8 w-6 h-6 shrink-0" onClick={onClose} title="Close Recipe">✕</button>
       </div>
       <div className="flex flex-col mt-2">
       <div className=" sm:justify-around sm:flex">
